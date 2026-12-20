@@ -1,4 +1,4 @@
-// Factory presets (each lists only what it changes from the engine defaults). License: MIT.
+// Factory presets (each lists only what it changes from the engine defaults). License: MITNC-1.0.
 // Engine defaults: Clear, gain 0 dB, output -0.1 dB, look-ahead 2 ms, attack 2 ms, release 80 ms,
 // transient link 75%, release link 100%, no oversampling, true-peak meters, no dither;
 // 2.0: no true-peak limiting, internal sidechain, no DC filter.
