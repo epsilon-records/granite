@@ -1,4 +1,4 @@
-// Granite — plugin entry point. License: MIT.
+// Granite — plugin entry point. License: MITNC-1.0.
 #include "GranitePlugin.hpp"
 
 START_NAMESPACE_DISTRHO
