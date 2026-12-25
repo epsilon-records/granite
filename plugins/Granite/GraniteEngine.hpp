@@ -175,6 +175,9 @@ public:
     float loudTruePeak() const { return loud.truePeakDb(); }
 
     // scL / scR: the external sidechain (may be null)
+    // the limiter's running sums and look-ahead would hold on to a NaN or infinity for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, float* outL, float* outR, uint32_t n, const float* scL = nullptr, const float* scR = nullptr) {
         if (loudResetPending) { loudResetPending = false; loud.resetIntegrated(); }
         // structural changes (oversampling, look-ahead length, true-peak stage) switch over a short fade
@@ -203,12 +206,12 @@ public:
 
         for (uint32_t i = 0; i < n; ++i) {
             sGain += (tGain - sGain) * smooth; sCeil += (tCeil - sCeil) * smooth;
-            float xin[2] = { inL[i], inR[i] };
+            float xin[2] = { cleanIn(inL[i]), cleanIn(inR[i]) };
             if (dcOn) for (int c = 0; c < 2; ++c) { const float y = xin[c] - dcX[c] + dcR * dcY[c]; dcX[c] = xin[c]; dcY[c] = y; xin[c] = y; }
             const float x[2] = { xin[0] * sGain, xin[1] * sGain };
             float up[2][OversamplerN::kMax], y[2][OversamplerN::kMax], kup[2][OversamplerN::kMax];
             for (int c = 0; c < 2; ++c) { mIn[c] = std::max(mIn[c] * meterFall, std::fabs(x[c])); ovs[c].up(x[c], os, up[c]); }
-            if (external) { const float k[2] = { scL[i] * sGain, scR[i] * sGain }; for (int c = 0; c < 2; ++c) scOvs[c].up(k[c], os, kup[c]); }
+            if (external) { const float k[2] = { cleanIn(scL[i]) * sGain, cleanIn(scR[i]) * sGain }; for (int c = 0; c < 2; ++c) scOvs[c].up(k[c], os, kup[c]); }
             float grMin = 1.f;
             for (int k = 0; k < os; ++k) {
                 // required gain per channel (Balanced and Aggressive soften the peaks first)
