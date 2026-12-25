@@ -5,7 +5,7 @@
 // stages, windowed-sinc halfband FIR oversampling (linear phase, 2x to 32x), a true-peak stage that
 // limits the 4x-interpolated output, TPDF dither with error-feedback noise shaping (coefficients after
 // Wannamaker's 1992 weighted designs), an external sidechain, and ITU-R BS.1770 loudness metering.
-// No third-party product code, assets or disassembly were used. License: MIT.
+// No third-party product code, assets or disassembly were used. License: MITNC-1.0.
 
 #pragma once
 #include "common/Halfband.hpp"
