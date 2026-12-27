@@ -1,4 +1,4 @@
-// Granite — custom vector UI (DPF/NanoVG). Original design. License: MITNC-1.0.
+// Granite — custom vector UI (DPF/NanoVG). Original design. License: GPL-3.0-or-later.
 #include "DistrhoUI.hpp"
 #include "GranitePlugin.hpp"
 #include "UserPresets.hpp"
